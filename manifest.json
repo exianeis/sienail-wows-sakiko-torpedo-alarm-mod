@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 5,
+  "name": "三角初华祥子叫替换循环鱼雷警报mod",
+  "displayName": "三角初华祥子叫替换循环鱼雷警报mod",
+  "version": "1.9.0",
+  "status": "installed for in-game retest; replacement loop-alarm-only MakeUpGain +6.0 dB; no master/UI/other-sound changes",
+  "sourceAudio": {
+    "fileName": "大音量版本.flac",
+    "format": "FLAC",
+    "subtype": "PCM_24",
+    "sampleRate": 44100,
+    "channels": 2,
+    "samples": 224239,
+    "durationSeconds": 5.084784580498866,
+    "peakDbfs": -0.0,
+    "rmsDbfs": -17.25,
+    "aWeightedDbfs": -19.0
+  },
+  "encodedAudio": {
+    "codec": "Wwise Vorbis (aoTuV 6.03) mono",
+    "sampleRate": 44100,
+    "channels": 1,
+    "samples": 224239,
+    "durationSeconds": 5.084784580498866,
+    "processing": "User-provided louder stereo FLAC, mono downmix during encoding only; no extra gain, limiter or time stretch added by this release."
+  },
+  "testedClient": {
+    "edition": "Steam (Windows)",
+    "platform": "Steam",
+    "gameVersion": "15.11.0",
+    "build": "13699633",
+    "buildDate": "2026-12-01",
+    "bankGeneratorVersion": 135
+  },
+  "targetEvent": "Play_UI_Alarm_Torpedo",
+  "design": "v1.3-v1.6 safe architecture retained: original stereo WEMs untouched and muted in logic; only original mono child slot replaced with same-config mono WEM; replacement uses volume-only Layer 0 (no Pitch RTPC).",
+  "changesIn170": [
+    "Replaced the previous loudness-mastered audio with the user-supplied louder FLAC 大音量版本.flac (224239 samples, 44100 Hz, stereo, 24-bit). Source RMS about -17.25 dBFS versus old source about -27.08 dBFS.",
+    "Encoded the new audio as-is at Ultra q8, High q7, Low q2 mono with original tier setup/codebook UID. No additional gain or compression was applied by the mod.",
+    "Content banks: only the original mono child WEM changed (index 528/174/233; media id 664260630/188104909/278010431); new WEM sizes 86466/80406/46554 bytes.",
+    "Logic banks: only the matching HIRC uInMemoryMediaSize fields changed to 86466/80406/46554; MakeUpGain remains 0.0 dB; Layer 0 association remains 925734166 with Volume-only RTPC; no pitch/speed control.",
+    "Launchers renamed to install.bat and uninstall.bat; install.cmd/uninstall.cmd removed; docs and PowerShell messages updated."
+  ],
+  "playback": {
+    "replacementSound": 925734166,
+    "associatedLayer": 0,
+    "rtpcParams": [
+      "Volume"
+    ],
+    "pitchRtpApplied": false,
+    "makeUpGainDb": 6.0,
+    "sampleRate": 44100,
+    "samples": 224239,
+    "durationSeconds": 5.084784580498866
+  },
+  "measurements": {
+    "originalMainStereoWem": {
+      "rmsDbfs": -19.03,
+      "aWeightedDbfs": -20.71
+    },
+    "v15ReplacementEffectiveAfterLeafGain": {
+      "rmsDbfs": -21.17,
+      "aWeightedDbfs": -22.87
+    },
+    "v17Replacement": {
+      "Ultra": {
+        "peakDbfs": -0.05,
+        "rmsDbfs": -17.33,
+        "aWeightedDbfs": -19.03
+      },
+      "High": {
+        "peakDbfs": -0.03,
+        "rmsDbfs": -17.33,
+        "aWeightedDbfs": -19.03
+      },
+      "Low": {
+        "peakDbfs": -0.004,
+        "rmsDbfs": -17.42,
+        "aWeightedDbfs": -19.14
+      }
+    }
+  },
+  "qualities": [
+    {
+      "quality": "Ultra",
+      "encodedAudio": {
+        "vorbisPreset": "VBR q8 mono",
+        "nominalBitrateKbps": 135,
+        "sampleRate": 44100,
+        "channels": 1,
+        "samples": 224239,
+        "alarmMonoWemBytes": 86466,
+        "alarmSetupMd5": "e3bae68dd45b469255a0c8630d677806",
+        "codebookUid": "0x5921d930",
+        "originalMonoWemIndex": 528,
+        "decodedPeakDbfs": -0.05,
+        "decodedRmsDbfs": -17.33,
+        "decodedAWeightedDbfs": -19.03,
+        "correlationWithDownmixedInput": 0.99894
+      },
+      "files": [
+        {
+          "role": "content",
+          "path": "banks/Ultra/content_ui_battle.bnk",
+          "size": 66095786,
+          "sha256": "b68c3073c3433e96a5d95713caa4c93c4bec881a9b9377bbc3de8fd7b8b19e2b"
+        },
+        {
+          "role": "logic",
+          "path": "banks/Ultra/logic_ui_battle.bnk",
+          "size": 228201,
+          "sha256": "95f4b0e9395eb389d3222f64dddc6047463bc71b201c8d957c9f74ff98951993"
+        }
+      ]
+    },
+    {
+      "quality": "High",
+      "encodedAudio": {
+        "vorbisPreset": "VBR q7 mono",
+        "nominalBitrateKbps": 126,
+        "sampleRate": 44100,
+        "channels": 1,
+        "samples": 224239,
+        "alarmMonoWemBytes": 80406,
+        "alarmSetupMd5": "01dee66e1310a991d4d18628c51b8f6c",
+        "codebookUid": "0x46ffffe1",
+        "originalMonoWemIndex": 174,
+        "decodedPeakDbfs": -0.03,
+        "decodedRmsDbfs": -17.33,
+        "decodedAWeightedDbfs": -19.03,
+        "correlationWithDownmixedInput": 0.99842
+      },
+      "files": [
+        {
+          "role": "content",
+          "path": "banks/High/content_ui_battle.bnk",
+          "size": 58429701,
+          "sha256": "26931db642a7f9945b4187fb4e85c056d2b1b62ad97b3b1070c635d5cc23229c"
+        },
+        {
+          "role": "logic",
+          "path": "banks/High/logic_ui_battle.bnk",
+          "size": 228201,
+          "sha256": "1a403d0bc7830a5fbcfe5302f5a2b84dc51bb30b0f743d35dce892b0e104d377"
+        }
+      ]
+    },
+    {
+      "quality": "Low",
+      "encodedAudio": {
+        "vorbisPreset": "VBR q2 mono",
+        "nominalBitrateKbps": 73,
+        "sampleRate": 44100,
+        "channels": 1,
+        "samples": 224239,
+        "alarmMonoWemBytes": 46554,
+        "alarmSetupMd5": "26e6669f024d434b53944f79e54c4065",
+        "codebookUid": "0xfc772c73",
+        "originalMonoWemIndex": 233,
+        "decodedPeakDbfs": -0.004,
+        "decodedRmsDbfs": -17.42,
+        "decodedAWeightedDbfs": -19.14,
+        "correlationWithDownmixedInput": 0.98797
+      },
+      "files": [
+        {
+          "role": "content",
+          "path": "banks/Low/content_ui_battle.bnk",
+          "size": 25899940,
+          "sha256": "fe6e443025f477aa42dcc9b57d8de8bed955933af9649b089544177709c0fa53"
+        },
+        {
+          "role": "logic",
+          "path": "banks/Low/logic_ui_battle.bnk",
+          "size": 216581,
+          "sha256": "cb83f482fdc1c51e4cc2af4139bd6f5e0eb3e4c902ab8959e21cf2d39cc14b76"
+        }
+      ]
+    }
+  ],
+  "aiGenerated": true,
+  "aiDisclosure": "本模组（包括安装/卸载脚本、文档、音频转码与 bank 修改）由 AI 助手生成和修改；用户提供音频并参与需求确认和实机测试。AI 生成内容可能存在错误或遗漏，请阅读 README 与《AI生成声明与免责声明.txt》，自行评估风险后使用。",
+  "unofficial": true,
+  "supportedClients": [
+    {
+      "platform": "Steam (Windows)",
+      "gameVersion": "15.11.0",
+      "build": "13699633",
+      "bankGeneratorVersion": 135,
+      "status": "tested-in-game"
+    },
+    {
+      "platform": "Wargaming Game Center (WGC) standalone",
+      "gameVersion": "15.11.0",
+      "build": "13699633",
+      "bankGeneratorVersion": 135,
+      "status": "installer-supported-same-build; WGC in-game runtime not validated in this build environment"
+    },
+    {
+      "platform": "Other builds / older WGC / other publishers",
+      "status": "not-supported-by-default; installer stops unless advanced -AllowUntestedBuild override is explicitly supplied"
+    }
+  ],
+  "installer": {
+    "files": [
+      "install.bat",
+      "install.ps1",
+      "uninstall.bat",
+      "uninstall.ps1"
+    ],
+    "autoDetectPlatforms": [
+      "Steam",
+      "WGC"
+    ],
+    "testedBuildAllowlist": [
+      "13699633"
+    ],
+    "refusesUnverifiedBuildsByDefault": true,
+    "wgcMarkers": [
+      "wgc_api.exe",
+      "game_info.xml",
+      "uninstall registry DisplayName/InstallLocation"
+    ]
+  },
+  "disclaimerSummary": [
+    "非官方粉丝模组，与 Wargaming、Audiokinetic、Steam/Valve 等无关联。",
+    "修改本地游戏音频有风险，可能因游戏更新、模组冲突、安装错误导致异常或需要修复游戏文件，使用风险自担。",
+    "仅限个人非商业用途；用户须自行确认所提供音频的版权与授权，不得传播未获授权素材。",
+    "不保证适用于未来更新或所有客户端；WGC 同构建仅提供安装路径支持，未在本机实机验证。"
+  ],
+  "changesIn180": [
+    "Renamed the mod everywhere to 三角初华祥子叫替换循环鱼雷警报mod (folder, zip, README, tutorial, manifest, installer titles).",
+    "Added explicit AI-generated disclosure and disclaimer in README, tutorial, manifest and separate AI声明/免责声明 text file.",
+    "Replaced personal Steam path examples with generic path explanations; emphasized build-number directory changes with updates.",
+    "Installer now enumerates Steam and WGC clients, prefers tested build 13699633, refuses unknown builds by default, and supports explicit -GamePath. WGC same-build layout is supported but not runtime-tested here.",
+    "Banks and audio are byte-for-byte unchanged from v1.7.0."
+  ],
+  "changesIn190": [
+    "Raised ONLY the replacement mono alarm leaf 925734166 MakeUpGain from 0.0 dB to +6.0 dB in all three Ultra/High/Low logic banks.",
+    "No game volume settings, master volume, UI volume, other audio entries, content banks, or WEM bytes were changed.",
+    "The replacement WEM is unchanged (peak about -0.05 dBFS before the boost). With +6 dB applied, the alarm reaches about +5.95 dBFS before later mix/master stages, which is intentional for a hot alarm level given the user's low master volume; if clipping is heard, lower the game's master volume or report it."
+  ]
+}
