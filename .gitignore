@@ -1,0 +1,8 @@
+# Local install state and large game/binary assets are distributed through Releases, not Git history.
+.state/
+banks/
+*.flac
+*.wav
+*.wem
+*.bnk
+*.zip
